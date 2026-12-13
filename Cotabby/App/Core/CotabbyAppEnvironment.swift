@@ -317,6 +317,11 @@ final class CotabbyAppEnvironment {
             qualityMetricsStore: qualityMetricsStore,
             historyProvider: typingHistoryStore
         )
+        // The active keyboard layout only breaks ties when the text cannot decide which enabled
+        // spelling dictionary to use (see `SpellingLanguageResolver`).
+        suggestionCoordinator.keyboardLanguageProvider = { [weak keyboardInputSourceMonitor] in
+            SpellingDictionaryCatalog.language(forInputSourceLanguage: keyboardInputSourceMonitor?.primaryLanguageTag)
+        }
 
         // The emoji picker is a sibling to the suggestion coordinator. It reuses the input monitor,
         // focus model, and inserter, but owns its own trigger state machine and floating panel.

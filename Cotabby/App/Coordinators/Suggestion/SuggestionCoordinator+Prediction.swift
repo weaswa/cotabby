@@ -696,7 +696,8 @@ extension SuggestionCoordinator {
         guard let language = spellingLanguageResolver.resolve(
             precedingText: precedingText,
             currentWord: word,
-            enabledLanguages: enabledLanguages
+            enabledLanguages: enabledLanguages,
+            keyboardLanguage: keyboardLanguageProvider()
         ) else {
             return spellChecker.bestCorrection(for: word)
         }

@@ -66,6 +66,11 @@ final class SuggestionCoordinator: ObservableObject {
     /// consumption happens through `InputMonitor.inlineCommandKeyDecider`.
     var inlineCommandObserver: ((CapturedInputEvent) -> Bool)?
 
+    /// The bundled dictionary matching the active keyboard layout, if any. Wired to
+    /// `KeyboardInputSourceMonitor` by `CotabbyAppEnvironment`; the resolver uses it only to break
+    /// ties the surrounding text cannot settle.
+    var keyboardLanguageProvider: @MainActor () -> SpellingDictionaryLanguage? = { nil }
+
     static let totalTabAcceptedWordCountDefaultsKey = "cotabbyTotalAcceptedWordCount"
 
     // Mutable coordinator state from here down. The session and the debounce/generation tasks
